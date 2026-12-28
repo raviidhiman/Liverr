@@ -27,8 +27,8 @@ export default function LoginPage() {
     <div className="container py-14 flex justify-center">
       <form onSubmit={submit} className="card w-full max-w-md p-8 space-y-4">
         <div>
-          <h1 className="text-2xl font-bold">Sign in to Liverr</h1>
-          <p className="text-sm text-gray-500 mt-1">Welcome back! Enter your details.</p>
+          <h1 className="font-serif text-[28px] font-medium">Sign in to Liverr</h1>
+          <p className="text-sm text-gray-500 mt-1">Use the email and password for your account.</p>
         </div>
         {error && <div className="alert-error">{error}</div>}
         <div>

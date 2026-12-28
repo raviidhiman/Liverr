@@ -3,6 +3,7 @@ import { useNavigate, useParams, Link } from "react-router-dom";
 import api from "../api/axios";
 import { useAuth } from "../context/AuthContext";
 import Spinner from "../components/common/Spinner";
+import Icon from "../components/common/Icons";
 import { inr, errMsg } from "../utils/helpers";
 
 const loadRazorpay = () => new Promise((resolve, reject) => {
@@ -67,29 +68,30 @@ export default function PaymentPage() {
     <div className="container py-10 flex justify-center">
       <div className="card w-full max-w-lg p-8">
         {paid ? (
-          <div className="text-center py-6"><div className="text-6xl">✅</div><h1 className="text-2xl font-bold mt-3">Payment successful!</h1><p className="text-gray-500 mt-1">Your order is now active. Redirecting...</p></div>
+          <div className="text-center py-8"><span className="mx-auto w-12 h-12 rounded-full bg-[#e8f2ec] text-brand flex items-center justify-center"><Icon name="check" size={24} strokeWidth={1.75} /></span><h1 className="font-serif text-[28px] font-medium mt-4">Payment successful</h1><p className="text-gray-500 mt-1">Your order is now active. Redirecting...</p></div>
         ) : order.status !== "awaiting_payment" ? (
-          <div className="text-center"><h1 className="text-xl font-bold">This order is already {order.status.replace("_", " ")}</h1><Link to="/orders" className="btn-primary mt-4 inline-flex">Go to orders</Link></div>
+          <div className="text-center"><h1 className="text-xl font-medium">This order is already {order.status.replace("_", " ")}</h1><Link to="/orders" className="btn-primary mt-4 inline-flex">Go to orders</Link></div>
         ) : (
           <>
-            <h1 className="text-2xl font-bold">Checkout</h1>
+            <p className="eyebrow">Order</p>
+            <h1 className="font-serif text-[28px] font-medium mt-1">Checkout</h1>
             <div className="mt-5 border border-gray-200 rounded-lg p-4 text-sm space-y-2">
               <div className="font-semibold">{order.gigTitle}</div>
               <div className="flex justify-between text-gray-600"><span>Package</span><span className="capitalize">{order.package}</span></div>
               <div className="flex justify-between text-gray-600"><span>Delivery</span><span>{order.deliveryTime} day(s)</span></div>
               <div className="flex justify-between text-gray-600"><span>Seller</span><span>{order.seller?.name}</span></div>
-              <div className="flex justify-between font-bold text-lg border-t pt-3"><span>Total</span><span>{inr(order.price)}</span></div>
+              <div className="flex justify-between font-medium text-lg border-t pt-3"><span>Total</span><span>{inr(order.price)}</span></div>
             </div>
             {error && <div className="alert-error mt-4">{error}</div>}
             {rzp?.mock ? (
               <>
-                <div className="alert-info mt-4">🧪 <b>Test mode:</b> Razorpay keys are not configured, so no real money moves. Click below to simulate a successful payment.</div>
+                <div className="alert-info mt-4"><b>Test mode:</b> Razorpay keys are not configured, so no real money moves. Use the button below to simulate a successful payment.</div>
                 <button className="btn-primary w-full mt-4" disabled={busy} onClick={payMock}>{busy ? "Processing..." : `Simulate payment of ${inr(order.price)}`}</button>
               </>
             ) : (
               <button className="btn-primary w-full mt-5" disabled={busy || !rzp} onClick={payRazorpay}>{busy ? "Processing..." : `Pay ${inr(order.price)} with Razorpay`}</button>
             )}
-            <p className="text-xs text-gray-400 text-center mt-3">🔒 Payments are verified securely on our server.</p>
+            <p className="text-xs text-gray-500 text-center mt-3 inline-flex w-full items-center justify-center gap-1.5"><Icon name="lock" size={13} /> Payments are verified securely on our server</p>
             <Link to="/orders" className="block text-center text-sm text-gray-500 mt-3">Pay later</Link>
           </>
         )}

@@ -6,7 +6,7 @@ import Spinner from "../components/common/Spinner";
 import { STATUS, inr, dateFmt, errMsg } from "../utils/helpers";
 
 const Stat = ({ label, value, sub }) => (
-  <div className="card p-5"><div className="text-sm text-gray-500">{label}</div><div className="text-2xl font-extrabold mt-1">{value}</div>{sub && <div className="text-xs text-gray-400 mt-1">{sub}</div>}</div>
+  <div className="card p-5"><div className="text-sm text-gray-500">{label}</div><div className="text-[28px] leading-none font-medium mt-2 tabular-nums">{value}</div>{sub && <div className="text-xs text-gray-400 mt-1">{sub}</div>}</div>
 );
 
 export default function DashboardPage() {
@@ -33,8 +33,9 @@ export default function DashboardPage() {
 
   return (
     <div className="container py-8">
-      <h1 className="text-2xl md:text-3xl font-bold">Hi {user.name.split(" ")[0]} 👋</h1>
-      <p className="text-gray-500 mt-1">{isSeller ? "Here is how your selling is going." : "Here is a summary of your orders."}</p>
+      <p className="eyebrow">Dashboard</p>
+      <h1 className="font-serif text-[32px] sm:text-[38px] font-medium leading-tight mt-1">{isSeller ? "Seller overview" : "Your orders"}</h1>
+      <p className="text-gray-500 mt-1">Signed in as {user.name}</p>
       {error && <div className="alert-error mt-4">{error}</div>}
 
       {isSeller && stats?.seller && (
@@ -69,7 +70,7 @@ export default function DashboardPage() {
         </>
       )}
 
-      <h2 className="text-xl font-bold mt-10 mb-3">Recent orders</h2>
+      <h2 className="font-serif text-[24px] font-medium mt-10 mb-4">Recent orders</h2>
       {orders.length === 0 ? <div className="card p-8 text-center text-gray-500">No orders yet.</div> : (
         <div className="card divide-y divide-gray-100">
           {orders.map((o) => (

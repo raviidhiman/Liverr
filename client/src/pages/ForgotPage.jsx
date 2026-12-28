@@ -36,7 +36,7 @@ export default function ForgotPage() {
   return (
     <div className="container py-14 flex justify-center">
       <div className="card w-full max-w-md p-8 space-y-4">
-        <h1 className="text-2xl font-bold">Reset password</h1>
+        <h1 className="text-2xl font-medium">Reset password</h1>
         {error && <div className="alert-error">{error}</div>}
         {step === 1 && (
           <form onSubmit={sendCode} className="space-y-4">
@@ -61,7 +61,7 @@ export default function ForgotPage() {
             <button className="btn-primary w-full" disabled={loading}>{loading ? "Saving..." : "Reset password"}</button>
           </form>
         )}
-        <p className="text-sm text-center"><Link to="/login" className="text-brand font-semibold">← Back to sign in</Link></p>
+        <p className="text-sm text-center"><Link to="/login" className="text-brand font-medium hover:underline">Back to sign in</Link></p>
       </div>
     </div>
   );

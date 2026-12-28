@@ -57,14 +57,14 @@ export default function RegisterPage() {
         {step === 1 ? (
           <form onSubmit={submitDetails} className="space-y-4">
             <div>
-              <h1 className="text-2xl font-bold">Join Liverr</h1>
-              <p className="text-sm text-gray-500 mt-1">Create your account in a minute.</p>
+              <h1 className="font-serif text-[28px] font-medium">Join Liverr</h1>
+              <p className="text-sm text-gray-500 mt-1">Choose how you want to use Liverr.</p>
             </div>
             {error && <div className="alert-error">{error}</div>}
             <div className="grid grid-cols-2 gap-3">
               {[["buyer", "I want to hire", "Buy services"], ["seller", "I want to work", "Sell services"]].map(([val, title, sub]) => (
                 <button type="button" key={val} onClick={() => setForm({ ...form, role: val })}
-                  className={`text-left border-2 rounded-lg p-3 ${form.role === val ? "border-brand bg-green-50" : "border-gray-200"}`}>
+                  className={`text-left border rounded-xl p-3.5 transition-colors ${form.role === val ? "border-brand bg-[#eef6f0]" : "border-black/10 bg-paper-card hover:border-black/25"}`}>
                   <div className="font-semibold text-sm">{title}</div>
                   <div className="text-xs text-gray-500">{sub}</div>
                 </button>
@@ -79,7 +79,7 @@ export default function RegisterPage() {
         ) : (
           <form onSubmit={verify} className="space-y-5">
             <div className="text-center">
-              <h1 className="text-2xl font-bold">Verify your email</h1>
+              <h1 className="font-serif text-[28px] font-medium">Verify your email</h1>
               <p className="text-sm text-gray-500 mt-1">Enter the 6-digit code for <b>{form.email}</b></p>
             </div>
             {error && <div className="alert-error">{error}</div>}
@@ -88,7 +88,7 @@ export default function RegisterPage() {
             <OTPInput value={otp} onChange={setOtp} />
             <button className="btn-primary w-full" disabled={loading || otp.length !== 6}>{loading ? "Verifying..." : "Verify & create account"}</button>
             <div className="flex justify-between text-sm">
-              <button type="button" onClick={() => { setStep(1); setOtp(""); setError(""); }} className="text-gray-500">← Change details</button>
+              <button type="button" onClick={() => { setStep(1); setOtp(""); setError(""); }} className="text-gray-500 hover:text-ink transition-colors">Change details</button>
               <button type="button" onClick={resend} className="text-brand font-semibold">Resend code</button>
             </div>
           </form>

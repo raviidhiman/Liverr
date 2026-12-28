@@ -3,6 +3,7 @@ import { useSearchParams, Link } from "react-router-dom";
 import api from "../api/axios";
 import { useAuth } from "../context/AuthContext";
 import Avatar from "../components/common/Avatar";
+import Icon from "../components/common/Icons";
 import Spinner from "../components/common/Spinner";
 import { errMsg } from "../utils/helpers";
 
@@ -55,11 +56,11 @@ export default function InboxPage() {
 
   return (
     <div className="container py-6">
-      <h1 className="text-2xl font-bold mb-4">Messages</h1>
+      <h1 className="text-2xl font-medium mb-4">Messages</h1>
       <div className="card grid md:grid-cols-[320px_1fr] h-[70vh] min-h-[420px]">
         <div className={`border-r border-gray-200 overflow-y-auto ${activeId ? "hidden md:block" : ""}`}>
           {convs.length === 0 ? (
-            <div className="p-8 text-center text-gray-500 text-sm"><div className="text-4xl mb-2">💬</div>No conversations yet. Open a gig and click <b>Contact seller</b>.<div><Link to="/gigs" className="btn-primary mt-3 inline-flex">Browse gigs</Link></div></div>
+            <div className="p-8 text-center text-gray-500 text-sm"><Icon name="message" size={28} className="mx-auto mb-2 text-ink-mute" />No conversations yet. Open a gig and click <b>Contact seller</b>.<div><Link to="/gigs" className="btn-primary mt-3 inline-flex">Browse gigs</Link></div></div>
           ) : convs.map((c) => {
             const o = otherOf(c);
             const unread = myUnread(c);
@@ -67,7 +68,7 @@ export default function InboxPage() {
               <button key={c._id} onClick={() => setParams({ conv: c._id })} className={`w-full text-left flex gap-3 items-center p-3.5 border-b border-gray-100 hover:bg-gray-50 ${c._id === activeId ? "bg-green-50" : ""}`}>
                 <Avatar user={o} size={42} />
                 <div className="min-w-0 flex-1">
-                  <div className="flex justify-between gap-2"><span className="font-semibold text-sm truncate">{o.name}</span>{unread > 0 && <span className="bg-brand text-white text-[11px] font-bold rounded-full px-1.5 min-w-[18px] text-center">{unread}</span>}</div>
+                  <div className="flex justify-between gap-2"><span className="font-semibold text-sm truncate">{o.name}</span>{unread > 0 && <span className="bg-brand text-white text-[11px] font-medium rounded-full px-1.5 min-w-[18px] text-center">{unread}</span>}</div>
                   <div className="text-xs text-gray-500 truncate">{c.lastMessage || (c.relatedGig ? `Re: ${c.relatedGig.title}` : "New conversation")}</div>
                 </div>
               </button>
@@ -81,13 +82,13 @@ export default function InboxPage() {
           ) : (
             <>
               <div className="p-3.5 border-b border-gray-200 flex items-center gap-3">
-                <button className="md:hidden text-xl" onClick={() => setParams({})} aria-label="Back">←</button>
+                <button className="md:hidden inline-flex items-center text-ink-soft" onClick={() => setParams({})} aria-label="Back"><Icon name="arrowLeft" size={20} /></button>
                 <Avatar user={otherOf(active)} size={38} />
                 <div className="min-w-0"><Link to={`/profile/${otherOf(active)._id}`} className="font-semibold hover:underline">{otherOf(active).name}</Link>
                   {active.relatedGig && <div className="text-xs text-gray-500 truncate">About: {active.relatedGig.title}</div>}</div>
               </div>
               <div className="flex-1 overflow-y-auto p-4 space-y-2 bg-gray-50">
-                {messages.length === 0 && <p className="text-center text-sm text-gray-400 mt-10">Say hello 👋</p>}
+                {messages.length === 0 && <p className="text-center text-sm text-gray-400 mt-10">No messages yet.</p>}
                 {messages.map((m) => {
                   const mine = (m.sender?._id || m.sender) === user._id;
                   return (

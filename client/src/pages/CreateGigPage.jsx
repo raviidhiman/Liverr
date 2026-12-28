@@ -62,11 +62,11 @@ export default function CreateGigPage() {
   return (
     <div className="container py-8 max-w-3xl">
       <Link to="/my-gigs" className="text-sm text-gray-500">← My gigs</Link>
-      <h1 className="text-2xl md:text-3xl font-bold mt-1 mb-6">{editing ? "Edit gig" : "Create a new gig"}</h1>
+      <h1 className="text-2xl md:text-3xl font-medium mt-1 mb-6">{editing ? "Edit gig" : "Create a new gig"}</h1>
       <form onSubmit={submit} className="space-y-6">
         {error && <div className="alert-error">{error}</div>}
         <div className="card p-6 space-y-4">
-          <h2 className="font-bold text-lg">Overview</h2>
+          <h2 className="font-medium text-lg">Overview</h2>
           <div><label className="field-label">Gig title</label>
             <input className="input" required maxLength={100} placeholder="I will design a modern logo for your brand" value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} />
             <p className="field-hint">{form.title.length}/100</p></div>
@@ -85,7 +85,7 @@ export default function CreateGigPage() {
         </div>
 
         <div className="card p-6 space-y-5">
-          <h2 className="font-bold text-lg">Packages & pricing (₹ INR)</h2>
+          <h2 className="font-medium text-lg">Packages & pricing (₹ INR)</h2>
           {TIERS.map(([t, label, always]) => (
             <div key={t} className={`border rounded-lg p-4 ${enabled[t] ? "border-brand/50" : "border-gray-200"}`}>
               <div className="flex items-center justify-between mb-2">
